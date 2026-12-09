@@ -277,7 +277,7 @@ def candy(c, sx=1):
     stem, hook_r, hook_cy = 56, 12, 56
     pts = [(0.0, y) for y in [i * stem / 19 for i in range(20)]]
     for i in range(1, 20):
-        a = math.pi - i * math.pi / 19
+        a = math.pi - i * (4 * math.pi / 3) / 19
         pts.append((hook_r + hook_r * math.cos(a), hook_cy + hook_r * math.sin(a)))
     w = 5.0
     left, right = [], []

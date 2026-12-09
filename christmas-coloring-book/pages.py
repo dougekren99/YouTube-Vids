@@ -3,6 +3,7 @@ import math
 from drawers import *  # noqa: F401,F403
 from drawers_extra import *  # noqa: F401,F403
 from scenes import *  # noqa: F401,F403
+from reportlab.lib.colors import white
 
 
 def _orn_ring(c):
@@ -14,7 +15,7 @@ def _orn_ring(c):
 
 
 def _border(c):
-    pts = [(x, 705) for x in (90, 190, 290, 390, 490)]
+    pts = [(x, 668) for x in (90, 190, 290, 390, 490)]
     pts += [(x, 95) for x in (90, 190, 290, 390, 490)]
     pts += [(66, y) for y in (200, 330, 460, 590)]
     pts += [(546, y) for y in (200, 330, 460, 590)]
@@ -134,7 +135,7 @@ PAGES = [
                                  put(c, starshape, 380, 640, 1.3),
                                  put(c, cottage, 150, 130, 1.3), put(c, cottage, 320, 130, 1.7),
                                  put(c, cottage, 480, 130, 1.2)]),
-    ("Christmas Morning", lambda c: [c.rect(60, 330, 492, 18, stroke=1, fill=1),
+    ("Christmas Morning", lambda c: [c.setFillColor(white), c.rect(60, 330, 492, 18, stroke=1, fill=1),
                                      put(c, stocking, 160, 348, 1.8), put(c, stocking, 450, 348, 1.8, flip=True),
                                      put(c, candle, 260, 348, 1.2), put(c, candle, 340, 348, 1.2),
                                      put(c, present, 160, 96, 1.4), put(c, present, 320, 96, 1.8),
@@ -175,9 +176,9 @@ PAGES = [
                                put(c, candle, 306, 96, 3.0), put(c, candle, 472, 96, 2.4)]),
     ("Snowflake Border", lambda c: [_border(c)]),
     ("Falling Snowflakes", lambda c: [flakes(c, 40, 57)]),
-    ("Winter Forest", lambda c: [ground(c, 96), put(c, tree, 60, 96, 1.4), put(c, tree, 170, 96, 2.0),
-                                 put(c, tree, 300, 96, 1.6), put(c, tree, 430, 96, 2.4),
-                                 put(c, tree, 540, 96, 1.7)]),
+    ("Winter Forest", lambda c: [ground(c, 96), put(c, tree, 90, 96, 1.1), put(c, tree, 190, 96, 2.0),
+                                 put(c, tree, 300, 96, 1.6), put(c, tree, 420, 96, 2.4),
+                                 put(c, tree, 520, 96, 1.3)]),
     ("Little Trees", lambda c: [ground(c, 96), put(c, tree, 130, 96, 2.0, tiers=2),
                                 put(c, tree, 306, 96, 2.8), put(c, tree, 480, 96, 2.0, tiers=2)]),
     ("Mitten Family", lambda c: [put(c, mitten, 120, 96, 1.5), put(c, mitten, 306, 96, 2.2),

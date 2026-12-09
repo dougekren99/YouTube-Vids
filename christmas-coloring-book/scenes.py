@@ -48,16 +48,24 @@ def gbhouse(c):
 
 
 def igloo(c):
-    c.ellipse(-50, -50, 50, 50, stroke=1, fill=1)
-    c.rect(-55, -55, 110, 55, stroke=0, fill=1)
+    p = c.beginPath()
+    p.moveTo(-50, 0)
+    p.curveTo(-50, 30, -28, 50, 0, 50)
+    p.curveTo(28, 50, 50, 30, 50, 0)
+    p.close()
+    c.drawPath(p, stroke=1, fill=1)
     c.rect(-14, 0, 28, 26, stroke=1, fill=1)
-    c.arc(-32, -32, 32, 32, 40, 100)
-    c.arc(-18, -18, 18, 18, 40, 100)
+    c.arc(-30, 4, -6, 28, 0, 180)
+    c.arc(6, 4, 30, 28, 0, 180)
 
 
 def moon(c):
-    c.circle(0, 0, 36, stroke=1, fill=1)
-    c.circle(16, 8, 30, stroke=1, fill=1)
+    p = c.beginPath()
+    p.moveTo(4.5, 35.6)
+    p.arcTo(-36, -36, 36, 36, 82.8, 247.6)
+    p.arcTo(-14, -22, 46, 38, -59.3, 172)
+    p.close()
+    c.drawPath(p, stroke=1, fill=1)
 
 
 def cloud(c):
@@ -91,13 +99,14 @@ def flakes(c, n, seed, x0=60, x1=552, y0=90, y1=700):
 
 
 def globe(c):
+    c.setFillColor(white)
     c.circle(306, 450, 160, stroke=1, fill=0)
     rnd = random.Random(11)
     for _ in range(26):
         a = rnd.uniform(0, 2 * math.pi)
         rr = 150 * math.sqrt(rnd.uniform(0, 1))
         put(c, snowflake, 306 + rr * math.cos(a), 450 + rr * math.sin(a),
-            rnd.uniform(0.2, 0.3), r=30)
+            rnd.uniform(0.2, 0.3), r=30, lw=0.8)
     c.roundRect(226, 252, 160, 38, 10, stroke=1, fill=1)
     put(c, globe_snowman, 306, 290, 1.5)
 
