@@ -1,6 +1,6 @@
 """Second batch of drawers: food, animals, buildings, scenery."""
 import math
-from drawers import star, dot, bow, leaf, holly, snowflake, present, W, H
+from drawers import star, dot, bow, leaf, holly, snowflake, present, cheeks, W, H
 
 
 def gingerbread(c):
@@ -18,6 +18,7 @@ def gingerbread(c):
     c.drawPath(p, stroke=1, fill=0)
     dot(c, 0, 62, 2)
     dot(c, 0, 50, 2)
+    cheeks(c, [(-10, 84), (10, 84)], 3)
 
 
 def starcookie(c):
@@ -119,6 +120,7 @@ def bunny(c, scarf=True):
     dot(c, -8, 66, 2.6)
     dot(c, 8, 66, 2.6)
     dot(c, 0, 56, 3)
+    cheeks(c, [(-12, 58), (12, 58)], 3.5)
     c.line(-8, 55, -22, 58)
     c.line(-8, 52, -22, 50)
     c.line(8, 55, 22, 58)
@@ -141,6 +143,7 @@ def bear(c, hat=False):
     dot(c, 0, 66, 4)
     dot(c, -9, 80, 2.8)
     dot(c, 9, 80, 2.8)
+    cheeks(c, [(-16, 68), (16, 68)], 4)
     p = c.beginPath()
     p.moveTo(-5, 60)
     p.curveTo(-2, 56, 2, 56, 5, 60)
@@ -165,6 +168,7 @@ def penguin(c, scarf=True):
     c.ellipse(-15, 6, 15, 46, stroke=1, fill=1)
     dot(c, -8, 64, 2.4)
     dot(c, 8, 64, 2.4)
+    cheeks(c, [(-15, 58), (15, 58)], 2.8)
     if scarf:
         c.roundRect(-22, 44, 44, 7, 3, stroke=1, fill=1)
         c.rect(8, 30, 8, 16, stroke=1, fill=1)
@@ -234,6 +238,7 @@ def cat(c):
     dot(c, -8, 68, 2.6)
     dot(c, 8, 68, 2.6)
     dot(c, 0, 57, 2.5)
+    cheeks(c, [(-13, 60), (13, 60)], 3)
     c.line(-12, 58, -30, 62)
     c.line(-12, 54, -30, 50)
     c.line(12, 58, 30, 62)
@@ -365,6 +370,7 @@ def angel(c):
     c.ellipse(-14, 94, 14, 100, stroke=1, fill=0)
     dot(c, -4, 73, 1.4)
     dot(c, 4, 73, 1.4)
+    cheeks(c, [(-8, 68), (8, 68)], 2.6)
     p = c.beginPath()
     p.moveTo(-4, 66)
     p.curveTo(-2, 64, 2, 64, 4, 66)
@@ -398,6 +404,7 @@ def elf(c):
     c.drawPath(p, stroke=1, fill=1)
     dot(c, -4, 68, 1.5)
     dot(c, 4, 68, 1.5)
+    cheeks(c, [(-8, 64), (8, 64)], 2.6)
     p = c.beginPath()
     p.moveTo(-4, 62)
     p.curveTo(-2, 59, 2, 59, 4, 62)

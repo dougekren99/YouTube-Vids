@@ -4,9 +4,10 @@ import sys
 from reportlab.lib.pagesizes import letter
 from reportlab.pdfgen import canvas
 from reportlab.lib.colors import white
+from reportlab.lib.colors import HexColor
 from drawers import put, W, H, RED, GOLD, GREEN, BLUE, PINK, DK_RED, DK_GREEN, INK, snowflake, starshape, tree, present, santa, snowman, starshape
 from scenes import frame, sprinkle
-from drawers_extra import garland
+from drawers_extra import garland, bear
 from pages import PAGES
 
 
@@ -30,8 +31,15 @@ def _ctext(c, x, y, s, size, col, shadow):
     c.setFont("Helvetica-Bold", size)
     c.setFillColor(shadow)
     c.drawCentredString(x + 4, y - 4, s)
-    c.setFillColor(col)
-    c.drawCentredString(x, y, s)
+    t = c.beginText()
+    t.setFont("Helvetica-Bold", size)
+    t.setTextRenderMode(2)
+    t.setFillColor(col)
+    t.setStrokeColor(shadow)
+    c.setLineWidth(size / 14.0)
+    t.setTextOrigin(x - c.stringWidth(s, "Helvetica-Bold", size) / 2.0, y)
+    t.textOut(s)
+    c.drawText(t)
 
 
 def cover(c):
@@ -69,7 +77,7 @@ def cover(c):
 
     put(c, present, 200, 118, 0.95, fill=RED)
     put(c, present, 420, 118, 1.05, fill=GOLD)
-    put(c, snowman, 95, 118, 1.5)
+    put(c, bear, 95, 118, 1.5, fill=HexColor('#C98B4E'), hat=True)
     put(c, santa, 530, 118, 1.05, fill=RED)
 
     put(c, garland, 306, 752, 1.0, w=440, ink=white)

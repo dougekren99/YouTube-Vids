@@ -10,7 +10,7 @@ from reportlab.lib.pagesizes import letter
 
 W, H = letter
 INK = black
-LW = 2.0  # visual line width in points
+LW = 3.0  # visual line width in points (bold, rounded look)
 
 RED = HexColor("#D7263D")
 GOLD = HexColor("#FFC83D")
@@ -42,6 +42,24 @@ def dot(c, x, y, r):
     c.setStrokeColor(INK)
     c.circle(x, y, r, stroke=0, fill=1)
     c.restoreState()
+
+
+def cheeks(c, pts, r=3.5):
+    """Blush-cheek outlines for cute characters."""
+    for x, y in pts:
+        c.circle(x, y, r, stroke=1, fill=0)
+
+
+def sparkle4(c):
+    """Four-point twinkle with concave sides."""
+    p = c.beginPath()
+    p.moveTo(0, 8)
+    p.curveTo(1, 1, 1, 1, 8, 0)
+    p.curveTo(1, -1, 1, -1, 0, -8)
+    p.curveTo(-1, -1, -1, -1, -8, 0)
+    p.curveTo(-1, 1, -1, 1, 0, 8)
+    p.close()
+    c.drawPath(p, stroke=1, fill=1)
 
 
 def tiny(c):
@@ -160,6 +178,7 @@ def snowman(c, hat=True):
     c.roundRect(8, 58, 8, 16, 3, stroke=1, fill=1)
     for y in (50, 40):
         dot(c, 0, y, 2.2)
+    cheeks(c, [(-8, 84), (8, 84)], 2.6)
     if hat:
         c.roundRect(-14, 97, 28, 6, 2, stroke=1, fill=1)
         c.rect(-10, 100, 20, 17, stroke=1, fill=1)
@@ -180,6 +199,7 @@ def santa(c):
     dot(c, 0, 64, 3.5)
     dot(c, -6, 72, 2)
     dot(c, 6, 72, 2)
+    cheeks(c, [(-12, 66), (12, 66)], 3)
     c.roundRect(-19, 74, 38, 8, 4, stroke=1, fill=1)
     p = c.beginPath()
     p.moveTo(-17, 78)
@@ -206,6 +226,7 @@ def reindeer(c):
     c.ellipse(42, 62, 52, 74, stroke=1, fill=1)
     dot(c, 51, 69, 3)
     dot(c, 40, 76, 1.8)
+    cheeks(c, [(36, 66)], 3)
     c.saveState()
     c.translate(30, 80)
     c.rotate(30)

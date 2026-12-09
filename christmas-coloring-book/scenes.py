@@ -1,7 +1,7 @@
 """Buildings, sky, ground and page helpers for the coloring book."""
 import math
 import random
-from drawers import put, dot, star, starshape, snowflake, sparkle, tiny, W, H, INK, GRAY
+from drawers import put, dot, star, starshape, snowflake, sparkle, sparkle4, tiny, W, H, INK, GRAY
 from reportlab.lib.colors import white
 from reportlab.lib.colors import HexColor
 
@@ -150,11 +150,11 @@ def sprinkle(c, seed, n=16):
         y = rnd.uniform(78, H - 62)
         k = rnd.random()
         if k < 0.45:
-            put(c, snowflake, x, y, rnd.uniform(0.2, 0.32), r=30, lw=0.7)
+            put(c, sparkle4, x, y, rnd.uniform(0.7, 1.0), lw=0.8)
         elif k < 0.7:
             put(c, starshape, x, y, rnd.uniform(0.5, 0.8), lw=0.7)
         elif k < 0.9:
-            put(c, sparkle, x, y, rnd.uniform(0.8, 1.2), lw=0.7)
+            put(c, sparkle4, x, y, rnd.uniform(0.6, 0.9), lw=0.8)
         else:
             put(c, tiny, x, y, 1.0)
 
